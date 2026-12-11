@@ -573,10 +573,10 @@ components:
   schemas:
     EmailAddress:
       type: string
-      pattern: '^[a-z\.\-1-9]+@[a-z\.\-]+$'
+      pattern: "^[a-z1=0-9!#$%&'*+-/=?^_`{|}~.]+@[a-z0-9.-]+$"
     EmailAddressOrMe:
       type: string
-      pattern: '(^[a-z\.\-1-9]+@[a-z\.\-]+$)|^me$'
+      pattern: "(^[a-z1=0-9!#$%&'*+-/=?^_`{|}~.]+@[a-z0-9.-]+$)|^me$"
     S3Credential:
       type: object
       properties:
