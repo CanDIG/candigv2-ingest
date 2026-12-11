@@ -96,11 +96,7 @@ paths:
         schema:
           type: string
         required: true
-      - in: path
-        name: user_id
-        schema:
-          type: string
-        required: true
+      - $ref: "#/components/parameters/UserId"
     get:
       summary: Is user in this role?
       description: Is user in this role?
@@ -250,12 +246,7 @@ paths:
           description: Success
   /user/pending/{user_id}:
     parameters:
-      - in: path
-        name: user_id
-        schema:
-          type: string
-        required: true
-        description: The user ID to check. If "me", return information about the requesting user
+      - $ref: "#/components/parameters/UserIdMe"
     get:
       summary: Is a user pending?
       description: Is a user pending?
@@ -313,11 +304,7 @@ paths:
           description: Success
   /user/preapproved/{user_id}:
     parameters:
-      - in: path
-        name: user_id
-        schema:
-          type: string
-        required: true
+      - $ref: "#/components/parameters/UserId"
     get:
       summary: Check preapproved list for user
       description: Check preapproved list for user
@@ -347,12 +334,7 @@ paths:
           description: Success
   /user/{user_id}:
     parameters:
-      - in: path
-        name: user_id
-        schema:
-          type: string
-        required: true
-        description: The user ID to check. If "me", return information about the requesting user
+      - $ref: "#/components/parameters/UserIdMe"
     get:
       summary: List authorization information about a user
       description: List authorization information about a user
@@ -375,11 +357,7 @@ paths:
           description: Success
   /user/{user_id}/dac_authorization:
     parameters:
-      - in: path
-        name: user_id
-        schema:
-          type: string
-        required: true
+      - $ref: "#/components/parameters/UserId"
     post:
       summary: Authorize a program for a user
       description: Authorize a program for a user (or update a program auth for a user)
@@ -395,11 +373,7 @@ paths:
                 $ref: '#/components/schemas/UserAuthorization'
   /user/{user_id}/dac_authorization/{program_id}:
     parameters:
-      - in: path
-        name: user_id
-        schema:
-          type: string
-        required: true
+      - $ref: "#/components/parameters/UserId"
       - in: path
         name: program_id
         schema:
@@ -533,6 +507,21 @@ paths:
                   token:
                     type: string
 components:
+  parameters:
+    UserId:
+      in: path
+      name: user_id
+      description: The user ID to check.
+      required: true
+      schema:
+        $ref: "#/components/schemas/EmailAddress"
+    UserIdMe:
+      in: path
+      name: user_id
+      description: The user ID to check. If "me", return information about the requesting user
+      required: true
+      schema:
+        $ref: "#/components/schemas/EmailAddressOrMe"
   requestBodies:
     S3CredentialRequest:
       content:
@@ -557,14 +546,14 @@ components:
           schema:
             type: array
             items:
-              type: string
+              $ref: "#/components/schemas/EmailAddress"
     AddPreapprovedUserRequest:
       content:
         'application/json':
           schema:
             type: array
             items:
-              type: string
+              $ref: "#/components/schemas/EmailAddress"
     RoleTypeRequest:
       content:
         'application/json':
@@ -582,6 +571,12 @@ components:
                 items:
                   $ref: "#/components/schemas/DACAuthorization"
   schemas:
+    EmailAddress:
+      type: string
+      pattern: "^[a-z1=0-9!#$%&'*+-/=?^_`{|}~.]+@[a-z0-9.-]+$"
+    EmailAddressOrMe:
+      type: string
+      pattern: "(^[a-z1=0-9!#$%&'*+-/=?^_`{|}~.]+@[a-z0-9.-]+$)|^me$"
     S3Credential:
       type: object
       properties:
@@ -1080,12 +1075,12 @@ components:
           type: array
           description: list of users who are program curators for this program
           items:
-            type: string
+            $ref: "#/components/schemas/EmailAddress"
         team_members:
           type: array
           description: list of users who are original researchers for this program
           items:
-            type: string
+            $ref: "#/components/schemas/EmailAddress"
         creation_date:
           type: string
           pattern: '^\d{4}-\d{2}-\d{2}$'
